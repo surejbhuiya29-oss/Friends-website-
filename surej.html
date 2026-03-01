@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Our Friendship 💙</title>
+<style>
+body{
+margin:0;
+padding:0;
+background:black;
+font-family: Arial, sans-serif;
+overflow:hidden;
+text-align:center;
+color:white;
+}
+
+/* Password Screen */
+#login{
+position:absolute;
+width:100%;
+height:100vh;
+background:black;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+}
+
+input{
+padding:10px;
+font-size:18px;
+border-radius:10px;
+border:none;
+outline:none;
+}
+
+button{
+padding:10px 20px;
+font-size:18px;
+margin-top:10px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+}
+
+/* Main Content */
+#main{
+display:none;
+}
+
+img{
+width:250px;
+height:300px;
+object-fit:cover;
+border-radius:20px;
+box-shadow:0 0 20px pink;
+margin-top:40px;
+}
+
+/* Heart Animation */
+.heart{
+position:absolute;
+color:red;
+font-size:20px;
+animation: fall 5s linear infinite;
+}
+
+@keyframes fall{
+0%{ transform:translateY(-10vh); opacity:1;}
+100%{ transform:translateY(100vh); opacity:0;}
+}
+
+.note{
+margin-top:20px;
+font-size:20px;
+padding:20px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Password Section -->
+<div id="login">
+<h2>Enter Password 💙</h2>
+<input type="password" id="pass" placeholder="Enter Password">
+<button onclick="check()">Enter</button>
+<p id="wrong"></p>
+</div>
+
+<!-- Main Website -->
+<div id="main">
+<h1>Our Friendship Forever 💙</h1>
+
+<img id="photo" src="photo1.jpg">
+
+<div class="note">
+You are not just my friend...  
+You are my safe place, my smile, my happiness 💙  
+Forever best friends 💫
+</div>
+</div>
+
+<script>
+
+/* Password */
+function check(){
+var password = "1234";  // 👈 yaha password change kar sakta hai
+var user = document.getElementById("pass").value;
+
+if(user === password){
+document.getElementById("login").style.display="none";
+document.getElementById("main").style.display="block";
+}
+else{
+document.getElementById("wrong").innerHTML="Wrong Password ❌";
+}
+}
+
+/* Slideshow */
+var photos=["photo1.jpg","photo2.jpg","photo3.jpg"];
+var i=0;
+setInterval(function(){
+i++;
+if(i>=photos.length){i=0;}
+document.getElementById("photo").src=photos[i];
+},3000);
+
+/* Heart Falling */
+setInterval(function(){
+var heart=document.createElement("div");
+heart.classList.add("heart");
+heart.innerHTML="❤";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=Math.random()*20+20+"px";
+heart.style.animationDuration=Math.random()*3+3+"s";
+document.body.appendChild(heart);
+
+setTimeout(function(){
+heart.remove();
+},5000);
+
+},300);
+
+</script>
+
+</body>
+</html>
